@@ -108,6 +108,10 @@ function init() {
     const views = document.querySelectorAll("[data-view]");
     const text = [...document.querySelectorAll("[data-en]")].map(el => [el, el.textContent]);
     const title = document.title;
+    const playlists = {
+        es: byId("tutorials").href,
+        en: "https://www.youtube.com/playlist?list=PLGM4uYAyryCE"
+    };
     const updateScript = scriptDemo(byId("script-mode"));
     const updateLinks = linkDemo(byId("link-demo"));
     const jump = directDownload(location.search);
@@ -182,6 +186,9 @@ function init() {
         for (const a of document.querySelectorAll(".guide")) {
             a.href = "https://github.com/Techpriest776/Qillqay/blob/main/" + (es ? "LEEME.txt" : "MANUAL.md");
         }
+        byId("tutorials").href = playlists[lang];
+        updateImage("tutorial-cover", es ? "views/cover-es.webp" : "views/cover.webp",
+            es ? "Tutoriales de Qillqay" : "Qillqay tutorials");
         updateScript();
         updateImage("export-preview", "views/export-" + lang + ".png", es ?
             "Lima frente al mar, tabla y lista de tareas en el HTML exportado" :
