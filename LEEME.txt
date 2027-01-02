@@ -1,5 +1,6 @@
 Qillqay 0.28.17
 Editor Markdown local para Windows 10 y 11 de 64 bits (x64)
+Tutoriales en español · https://www.youtube.com/playlist?list=PLUm-QAI_IXs4
 
 ACTUALIZACIONES
 Usa Ayuda > Buscar actualizaciones en GitHub. Incluye versiones preliminares.
@@ -27,7 +28,7 @@ Al iniciar sin archivo por primera vez, verás solo la pestaña Ayuda.
 Pulsa Esc para cerrar la guía rápida y Ctrl+N para empezar a escribir.
 La guía rápida no vuelve a mostrarse al reparar o actualizar.
 El botón + y Ctrl+N crean un borrador en Visual, también en vista dividida.
-En Visual, Enter separa los párrafos con una línea en blanco. Shift+Enter
+En Visual, Enter separa los párrafos con una línea en blanco. Mayús+Enter
 baja una línea sin espacio adicional. En Fuente, Enter sigue bajando una línea.
 Pulsa Enter dos veces para salir de una lista. Puedes desplazarte más allá
 del final sin añadir líneas. Ctrl+Mayús+8 muestra u oculta ¶ y ↵ en Visual.
@@ -70,9 +71,6 @@ Ctrl+K inserta []() y coloca el cursor entre los corchetes. Con texto
 seleccionado, lo conserva y deja el cursor entre los paréntesis.
 Fuente (Ctrl+Mayús+2) muestra todo el código. Lectura (Ctrl+Mayús+4)
 y la exportación a PDF mantienen el formato sin las marcas de edición.
-Al pasar de Lectura a Visual en documentos extensos, Qillqay reutiliza
-el texto con formato y muestra las marcas correspondientes. En notas
-cortas con poco formato resulta más rápido reconstruir la vista.
 
 MODO GUION
 Actívalo con Alt+G o con el botón a la izquierda de Visual. Ctrl+F1 vuelve
@@ -148,7 +146,8 @@ sirviendo para colocar el cursor. Prueba estos ejemplos en tus notas.
   Si ya hay varias ventanas visibles del navegador, se pide una ventana
   nueva para que puedas identificar la página que acabas de abrir.
 • [Ver inicio](#inicio) lleva al título «Inicio» del propio documento.
-• [Sitio web](https://example.org) usa el navegador predeterminado.
+• [Qillqay](https://techpriest776.github.io/Qillqay/?lang=es) abre la web
+  en tu navegador. Incluye https:// al pegar la dirección.
 
 Se admiten rutas relativas a la nota guardada y rutas locales absolutas.
 Qillqay abre archivos .md, .markdown y .txt en pestañas. Windows abre PDF,
@@ -157,10 +156,6 @@ Al abrir un enlace externo, Qillqay pide a Windows que muestre la ventana
 de destino, incluso si está minimizada. Si cambias de aplicación o sigues
 escribiendo, Qillqay deja de intentar traer esa ventana al frente.
 Los vínculos a programas, scripts y accesos directos no se ejecutan.
-Las selecciones de varias líneas, las imágenes y otros casos especiales
-también pueden requerir reconstruir la vista.
-Con plugins nativos activos, se conserva el cambio de vista anterior para
-mantener estables las ventanas que los plugins pueden personalizar.
 
 ABRIR DESDE WINDOWS
 
@@ -245,13 +240,15 @@ Pulsa Ctrl + clic sobre el nombre subrayado que quieras abrir.
 La preferencia se guarda en tu perfil para Visual y Lectura. El archivo
 Markdown conserva su contenido.
 
-Pulsa Ctrl+T o usa el icono de tabla. Elige las dimensiones en Tamaño.
-Haz clic junto a una letra o un número para editarlo. Las flechas recorren
-las celdas. Arrastra para seleccionar texto o haz doble clic en una palabra.
-Ctrl+A selecciona la celda y, al pulsarlo otra vez, todo el documento.
-Para abrir la cuadrícula, haz clic derecho en la tabla o pulsa Ctrl+T.
-Escribe en una celda. Tab avanza y Mayús+Tab retrocede. Para seleccionar
-varias filas o columnas, arrastra los números o las letras o usa Mayús+clic.
+En Visual o Lectura, arrastra para seleccionar texto dentro de una celda
+o haz doble clic para seleccionar una palabra. Ctrl+A selecciona el texto
+de la celda y, al pulsarlo otra vez, todo el documento.
+
+Para crear una tabla, pulsa Ctrl+T y elige las dimensiones en Tamaño.
+Para editarla, haz clic derecho en la tabla en Visual o pulsa Ctrl+T.
+En la cuadrícula, haz clic en una celda o pulsa F2 para editarla.
+Tab avanza y Mayús+Tab retrocede. Para seleccionar varias filas o columnas,
+arrastra los números o las letras o usa Mayús+clic.
 Los botones de posición insertan a cada lado de la selección. Usa Cantidad
 para añadir o quitar varias. Ctrl+Enter aplica la tabla y Ctrl+Z revierte
 la operación completa en el documento. La primera fila es el encabezado.
@@ -260,10 +257,13 @@ El formato de las tablas se normaliza al aplicar los cambios. Guarda una
 copia antes de editar documentos importantes en esta versión experimental.
 
 ARCHIVOS
-Se usa texto UTF-8 con o sin BOM. El guardado automático necesita una ruta
-y espera unos 2,5 segundos de inactividad. Si detecta cambios externos,
-se detiene y permite Guardar como. Los documentos sin nombre no se recuperan
-al cerrar sin guardar. El texto admite hasta 16 MiB. El archivo completo
+Se usa texto UTF-8 con o sin BOM. Guarda la nota una vez con Ctrl+S.
+Por defecto, Qillqay guarda los cambios tras unos 2,5 segundos sin escribir.
+Puedes desactivarlo en Preferencias → Guardado automático.
+Si el archivo cambia fuera de Qillqay, el guardado automático se detiene.
+Usa Guardar como para conservar tus cambios en otra copia.
+Los borradores que cierres sin guardar no se recuperan.
+El texto admite hasta 16 MiB. El archivo completo
 puede llegar a 64 MiB con imágenes. Las notas de más de 1 048 576
 unidades UTF-16 se abren como texto Markdown. La edición visual cubre los
 formatos habituales. Para sintaxis avanzada o contenido que no se vea como
@@ -283,7 +283,7 @@ En ☰ → Preferencias → Imágenes pegadas puedes elegir el destino.
 
 La elección se recuerda por usuario. Se aplica al pegar, incluso si
 cambias de opción antes de guardar. Las fotos anteriores se mantienen
-donde estaban. En Preferencias también puedes activar el autoguardado.
+donde estaban.
 Antes del primer guardado la imagen permanece en memoria. Deshacer quita
 la referencia. Qillqay conserva las imágenes externas ya guardadas para
 proteger otras notas que las usen. Guardar como en otra carpeta copia los
@@ -417,7 +417,7 @@ Los iconos están integrados en Qillqay y funcionan sin fuentes de iconos.
 En Windows 10 la barra de título puede conservar los colores del sistema.
 En versiones antiguas se usa la escala de pantalla del sistema.
 Para exportar a PDF se necesita la impresora Microsoft Print to PDF.
-Descarga el instalador en https://techpriest776.github.io/Qillqay/
+Descarga el instalador en https://techpriest776.github.io/Qillqay/?lang=es
 Si elegiste el ZIP, extráelo primero. Esta versión preliminar no tiene firma digital.
 Abre el instalador y elige español, inglés o quechua. El idioma
 del instalador será el inicial de los usuarios sin preferencia propia.

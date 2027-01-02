@@ -3312,13 +3312,22 @@ int validate(){
         VERIFY(doc().title()==(lang==0?L"Ayuda":lang==1?L"Help":L"Yanapay"));
         VERIFY(doc().raw.find(L"Ctrl +")!=wstring::npos && doc().raw.find(L"Ctrl+Shift+T")!=wstring::npos);
         VERIFY(doc().raw.find(L"Tawantinsuyu")!=wstring::npos);
-        int anchors=0;
-        for(size_t pos=0;(pos=doc().raw.find(L"](#",pos))!=wstring::npos;){
-            pos+=3;auto end=doc().raw.find(L')',pos);
-            VERIFY(end!=wstring::npos && links::goToHeading(doc().raw.substr(pos,end-pos)));
-            ++anchors;
+        VERIFY(projection.text.find(L"[]()")!=wstring::npos && projection.text.find(L"Ctrl+K")!=wstring::npos);
+        // Only rendered links are clickable. The inline Markdown samples must stay literal.
+        int anchors=0,playlists=0;
+        for(auto& f:projection.spans){
+            if(f.style!=Link)continue;
+            auto target=doc().raw.substr(f.target.a,f.target.size());
+            if(at(target,0,L"#")){
+                VERIFY(links::goToHeading(target.substr(1)));
+                ++anchors;
+            }else if(at(target,0,L"https://www.youtube.com/playlist?list=")){
+                VERIFY(target==tx(L"https://www.youtube.com/playlist?list=PLUm-QAI_IXs4",
+                                  L"https://www.youtube.com/playlist?list=PLGM4uYAyryCE",L""));
+                ++playlists;
+            }
         }
-        VERIFY(anchors==8);
+        VERIFY(anchors==10 && playlists==(lang==2?0:1));
         action(PluginGuide);
         VERIFY(doc().guide && selection(surface()).a==projection.visible(int(doc().raw.find(L"**Plugins**"))));
         action(Guide);VERIFY(doc().guide && selection(surface()).a==0);

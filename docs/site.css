@@ -211,6 +211,10 @@ footer .brand { margin-right: auto; color: var(--ink); font-size: 1.58rem }
 @media (min-width: 156rem) {
   .landscape { mask-image: linear-gradient(black 81%,transparent),linear-gradient(to right,transparent,black 8% 92%,transparent); mask-composite: intersect }
 }
+@media (min-width: 65.01rem) {
+  .summary:lang(qu) { max-width: 32rem }
+  .summary:lang(qu) span { display: inline }
+}
 @media (max-width: 65rem) {
   .wrap { width: 92% }
   .tools { gap: .8rem }
@@ -228,6 +232,9 @@ footer .brand { margin-right: auto; color: var(--ink); font-size: 1.58rem }
   .mast { gap: .6rem }
   nav { font-size: .9rem; gap: .95rem }
   .small-button { padding-inline: .7rem }
+}
+@media (min-width: 54.01rem) and (max-width: 68rem) {
+  nav:lang(qu) { gap: clamp(.8rem, 4vw - 1.5rem, 1.2rem) }
 }
 @media (max-width: 54rem) {
   .mast { min-height: 4.25rem; flex-wrap: wrap; row-gap: 0 }

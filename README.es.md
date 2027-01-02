@@ -1,6 +1,6 @@
 # Qillqay
 
-[English](README.md) · **Español** · [Urin qichwa](README.qu.md) · [Manual](LEEME.txt) · [Tutoriales en vídeo (inglés)](https://www.youtube.com/playlist?list=PLGM4uYAyryCE) · [Licencia MIT](LICENSE)
+[English](README.md) · **Español** · [Urin qichwa](README.qu.md) · [Manual](LEEME.txt) · [Tutoriales en vídeo](https://www.youtube.com/playlist?list=PLUm-QAI_IXs4) · [Licencia MIT](LICENSE)
 
 Qillqay es un editor Markdown para Windows 10 y 11 x64. Escribe notas, organiza tablas y prepara guiones en archivos `.md` locales. Funciona sin conexión, sin cuenta y sin telemetría.
 
@@ -12,7 +12,7 @@ Versión preliminar **0.28.17** sin firma digital · [Code signing policy](SIGNI
 
 ## Novedades de la 0.28.17
 
-En **Visual** o **Fuente**, pulsa **Ctrl+K** para insertar `[]()` y escribir la etiqueta. Si ya seleccionaste texto, el cursor pasa directamente a los paréntesis vacíos. Prueba `[Ruta](Ruta.md)` o `[Viernes](#viernes)`. Usa **Ctrl+clic** para abrir el enlace. [Ver el tutorial de enlaces en inglés](https://youtu.be/0LQPR0E5qZA).
+En **Visual** o **Fuente**, pulsa **Ctrl+K** para insertar `[]()` y escribir la etiqueta. Si ya seleccionaste texto, el cursor pasa directamente a los paréntesis vacíos. Prueba `[Ruta](Ruta.md)` o `[Viernes](#viernes)`. Para una web, pega la dirección completa, incluido `https://`. Usa **Ctrl+clic** para abrir el enlace en cualquiera de las tres vistas. [Ver el tutorial de enlaces](https://youtu.be/3wneHu_u9hA).
 
 Qillqay se abre por primera vez con **Tawantinsuyu Oscuro**, incluso si Windows usa el modo claro. Al actualizar, se conserva el tema que elegiste. Pulsa **Ctrl+Mayús+T** para elegir otro.
 
@@ -27,7 +27,7 @@ En **Ortografía**, elige quechua sureño unificado, Cusco-Collao o Chanka (expe
 ## Primeros pasos
 
 1. Guarda tu trabajo y cierra Qillqay. Si elegiste el ZIP, extráelo. Ejecuta el instalador con permiso de administrador.
-2. Pulsa **Ctrl+N** para empezar a escribir o **Ctrl+O** para abrir una nota. **F1** abre la ayuda y **Ctrl+F1** muestra la guía rápida.
+2. Pulsa **Ctrl+N** para crear una nota y **Ctrl+S** para guardarla, o **Ctrl+O** para abrir una existente. **F1** abre la ayuda y **Ctrl+F1** muestra la guía rápida.
 3. Elige **Visual**, **Fuente** o **Lectura**. Con **Dividir** puedes consultar dos partes de la misma nota o abrir otro archivo al lado.
 
 ### Escribir y revisar
@@ -35,10 +35,10 @@ En **Ortografía**, elige quechua sureño unificado, Cusco-Collao o Chanka (expe
 - En Visual, **Enter** empieza un párrafo y **Mayús+Enter** baja una línea. En Fuente, **Enter** baja una línea.
 - Usa **Ctrl+Mayús+8** para ver las marcas de formato y **Ctrl+Mayús+N** para revisar el espaciado antes de normalizarlo.
 - Pega texto web con formato en Markdown. Inserta una nota al pie numerada con **Ctrl+Mayús+F**.
-- En una tabla, arrastra para seleccionar texto dentro de una celda. El doble clic selecciona una palabra y el clic derecho permite editar la tabla.
+- Pulsa **Ctrl+T** para crear una tabla y **Ctrl+Enter** para aplicarla. En Visual, arrastra para seleccionar texto en una celda, haz doble clic para seleccionar una palabra o clic derecho para editar la tabla.
 - Incrusta imágenes para llevarlas en el `.md` o guárdalas en una carpeta que puedas copiar junto al archivo. La compatibilidad con imágenes incrustadas varía entre lectores.
 - Elige un tema Tawantinsuyu claro u oscuro, ajusta el zoom desde la barra inferior y pulsa **F11** para ocultar las barras.
-- Exporta un HTML autónomo con imágenes y tema, o previsualiza el PDF antes de imprimirlo con **Microsoft Print to PDF**.
+- Exporta un HTML autónomo con imágenes y tema, o pulsa **Ctrl+P** para previsualizar y exportar un PDF con **Microsoft Print to PDF**.
 
 ## Modo guion
 
@@ -51,13 +51,13 @@ Pulsa **Alt+G**. Usa `#` para el título, `##` para una escena y `###` para un p
 
 ### Prueba la escena
 
-[Descargar The Return.md](https://raw.githubusercontent.com/Techpriest776/Qillqay/main/examples/The%20Return.md) · [PDF de Irene](examples/The%20Return%20-%20Irene.pdf) · [Tutorial 03 en inglés](https://youtu.be/8CbP7aEl0ak)
+[Descargar The Return.md](https://raw.githubusercontent.com/Techpriest776/Qillqay/main/examples/The%20Return.md) · [PDF de Irene](examples/The%20Return%20-%20Irene.pdf) · [Tutorial 03 en español](https://youtu.be/wjYkLzIb2GQ)
 
 El archivo ya incluye dos alternativas. Haz clic en «Is the train here?» y pulsa **Alt+6** una vez. Pulsa **Alt+0**, elige **IRENE** y exporta el PDF con **Incluir comentarios** desactivado. Deben aparecer «Did I miss the train?» y solo las dos escenas de Irene.
 
 ## Actualizaciones
 
-Abre **Ayuda → Buscar actualizaciones en GitHub**. La consulta diaria es opcional y se configura en **Preferencias**. Qillqay verifica el tamaño, la suma SHA-256 y la versión del instalador. Al aceptar el permiso de Windows, recuperas las pestañas, paneles y borradores de esa ventana.
+Abre **Ayuda → Buscar actualizaciones en GitHub**. La consulta diaria está activada de forma predeterminada. Puedes desactivarla en **Preferencias**. Qillqay verifica el tamaño, la suma SHA-256 y la versión del instalador. Al aceptar el permiso de Windows, recuperas las pestañas, paneles y borradores de esa ventana.
 
 Si usas la **0.27.9 o una versión anterior**, guarda tus documentos, cierra el editor e instala la actualización manualmente una vez.
 

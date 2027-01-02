@@ -1,16 +1,16 @@
 # Qillqay user guide
 
-**English** · [Español](LEEME.txt)
+**English** · [Español](LEEME.txt) · [Urin qichwa](https://github.com/Techpriest776/Qillqay/blob/main/README.qu.md) · [Video tutorials](https://www.youtube.com/playlist?list=PLGM4uYAyryCE)
 
 Qillqay edits Markdown files on Windows 10 and 11 x64. It works offline, stores your notes locally and does not require an account.
 
 ## Install and start writing
 
-[Download the Windows x64 installer](https://techpriest776.github.io/Qillqay/) or get the ZIP from [Releases](https://github.com/Techpriest776/Qillqay/releases). This preview is unsigned. To verify the download, compare the SHA-256 from PowerShell’s `Get-FileHash` with the matching release’s `SHA256SUMS.txt`. The direct EXE matches the entry for `Instalar Qillqay.exe`. If Windows blocks the program, keep the warning and wait for the issue to be resolved.
+[Download the Windows x64 installer](https://techpriest776.github.io/Qillqay/?download=1&lang=en) or get the ZIP from [Releases](https://github.com/Techpriest776/Qillqay/releases). This preview is unsigned. To verify the download, compare the SHA-256 from PowerShell’s `Get-FileHash` with the matching release’s `SHA256SUMS.txt`. The installer inside the ZIP is named `Instalar Qillqay.exe` and has the same hash as the direct download. If Windows blocks the program, keep the warning and wait for the issue to be resolved.
 
 If you chose the ZIP, extract it first. Run the installer and choose a language. Installing for all users requires administrator rights. The desktop shortcut and launch options are optional. Run the installer again to repair or uninstall. Uninstalling leaves your documents, images and preferences intact. In Windows Settings, choose Qillqay as the default app for `.md` and `.markdown` if you prefer.
 
-On first launch, press **Esc** to dismiss the quick guide and **Ctrl+N** to start writing. Choose **Language** (Idioma or Simi) in the top-left menu. **Urin qichwa, hukllachasqa** selects Unified Southern Quechua for the interface. Set **Spelling** separately. **F1** opens the guide and shortcuts. **Ctrl+F1** shows examples for Markdown or script mode.
+The first time you launch Qillqay without a file, press **Esc** to dismiss the quick guide and **Ctrl+N** to start writing. Choose **Language** (Idioma or Simi) in the top-left menu. **Urin qichwa, hukllachasqa** selects Unified Southern Quechua for the interface. Set **Spelling** separately. **F1** opens the guide and shortcuts. **Ctrl+F1** shows examples for Markdown or script mode.
 
 ## Updates
 
@@ -59,9 +59,9 @@ In Visual mode, **Enter** leaves a blank line between paragraphs. **Shift+Enter*
 
 Select text and press **Ctrl+B** for bold, **Ctrl+I** for italic, **Ctrl+Alt+U** for strikethrough, **Ctrl+Shift+K** for inline code or **Ctrl+Shift+H** for highlight. **Ctrl+1**, **Ctrl+2** and **Ctrl+3** apply headings. **Ctrl+L** creates a list and **Ctrl+Q** starts a quotation. Other readers may display the literal highlight markers.
 
-In Visual or Raw, type `[text](destination)` or press **Ctrl+K**. With no selection, **Ctrl+K** inserts `[]()` and puts the cursor between the brackets. With text selected, it inserts `[selected text]()` and puts the cursor between the parentheses. Use **Ctrl+click** to follow a link.
+In Visual or Raw, type `[text](destination)` or press **Ctrl+K**. With no selection, **Ctrl+K** inserts `[]()` and puts the cursor between the brackets. With text selected, it inserts `[selected text]()` and puts the cursor between the parentheses. Use **Ctrl+click** to follow a link in Visual, Raw or Read, including in either split pane.
 
-Save a document before using relative paths. For example, `[Notes](Notes.md)` opens another document, `[Report](<docs/Final report.pdf>)` uses the Windows file association and `[Start](#start)` jumps to the matching heading. Web links open in your browser.
+Save a document before using relative paths. For example, `[Notes](Notes.md)` opens another document, `[Report](<docs/Final report.pdf>)` uses the Windows file association and `[Start](#start)` jumps to the matching heading. For a web page, paste the full address, including `https://`. It opens in your default browser.
 
 In Visual, the arrow keys skip the blank separator between paragraphs. Extra blank paragraphs are still reachable. **F11** hides the toolbars for distraction-free writing. Press **F11** or **Esc** to return.
 
@@ -71,21 +71,25 @@ In Visual, the arrow keys skip the blank separator between paragraphs. Extra bla
 
 ## Tables and images
 
-Drag to select text within a cell. Double-click a word to select it. **Ctrl+A** selects the cell text, then the whole document on a second press.
+In Visual or Read, drag to select text within a cell. Double-click a word to select it. **Ctrl+A** selects the cell text, then the whole document on a second press.
 
-Right-click a table to edit its grid. **Ctrl+T** creates or edits a table. Select a range in the grid to add or remove multiple rows or columns. **Ctrl+Enter** applies the edit. In Preferences, choose wrapping or horizontal scrolling for wide tables.
+In Visual, right-click a table to edit its grid. **Ctrl+T** creates or edits a table. Drag across row numbers or column letters in the grid to add or remove several at once. **Ctrl+Enter** applies the edit. In Preferences, choose wrapping or horizontal scrolling for wide tables.
 
-Paste with **Ctrl+V** or **Shift+Insert**. By default pasted images are embedded in the Markdown file. To keep the text file smaller, select the separate `imagenes` folder in Preferences and share that folder alongside the document. **Ctrl+Shift+I** inserts a local image. To share older documents with linked images, use the menu command to save a copy with images and review the included paths.
+Paste with **Ctrl+V** or **Shift+Insert**. By default pasted images are embedded in the Markdown file. To keep the text file smaller, select the separate `imagenes` folder in Preferences and share that folder alongside the document.
+
+**Ctrl+Shift+I** links to a local image. If the document already has embedded images, this shortcut embeds the new image too. To share a single file, choose **Save a copy with images** and review the paths.
+
+Choose the quality of pasted images in **Preferences → Compression on paste**.
 
 - **Balanced** preserves resolution and tries JPEG at 90% quality for photographs.
 - **Compact** tries 80% JPEG and may reduce the longest side to 1,600 pixels.
-- **No additional compression** keeps the original PNG or JPEG when possible.
+- **No extra compression** keeps the original PNG or JPEG when possible.
 
 Select an image and drag a corner to resize it. Esc cancels. Right-click for preset widths or Automatic. A width such as `![Bird|75%](photo.jpg)` affects display, leaving the original image bytes intact. Embedded images use Markdown references and Base64. Some other readers do not show them.
 
 ## Saving and limits
 
-Qillqay reads UTF-8 with or without a byte order mark. Save a new note once to enable autosave, which waits about 2.5 seconds after typing stops. If a file changes outside the editor, save a copy and compare the two versions. Keep backups of important notes.
+Qillqay reads UTF-8 with or without a byte order mark. With **Preferences → Autosave** enabled (the default), save a new note once with **Ctrl+S**. Qillqay then saves changes about 2.5 seconds after you stop typing. If a file changes outside the editor, save a copy and compare the two versions. Keep backups of important notes.
 
 Text is limited to 16 MiB, or 64 MiB for the full file with images. Documents above 1,048,576 UTF-16 units open in Raw. Up to 128 embedded images are supported. Local PNG, JPEG, BMP and GIF files are limited to 8 MiB and 12 megapixels each. Qillqay does not fetch remote images.
 

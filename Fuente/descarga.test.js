@@ -5,11 +5,24 @@ const assert = require("node:assert/strict");
 const newest = require("../docs/download.js");
 
 test("the project page only starts downloads through an explicit link", () => {
-    for (const search of ["", "?lang=es", "?lang=en", "?download", "?download=0", "?next=download=1"]) {
+    for (const search of ["", "?lang=es", "?lang=en", "?lang=qu", "?download", "?download=0", "?next=download=1"]) {
         assert.equal(newest.directDownload(search), false);
     }
     assert.equal(newest.directDownload("?download=1&lang=es"), true);
     assert.equal(newest.directDownload("?lang=en&download=1"), true);
+    assert.equal(newest.directDownload("?download=1&lang=qu"), true);
+});
+
+test("an explicit site language takes precedence over the browser", () => {
+    const language = newest.pageLanguage;
+    for (const locale of ["qu", "qu-PE", "qu-BO", "quz-PE"]) {
+        assert.equal(language(null, locale), "qu");
+        assert.equal(language("es", locale), "es");
+        assert.equal(language("en", locale), "en");
+    }
+    assert.equal(language("qu", "en-US"), "qu");
+    assert.equal(language("invalid", "es-PE"), "es");
+    assert.equal(language(null, "fr-FR"), "en");
 });
 
 function release(version, formats = ["Setup-x64.exe"], owner = "OriginalOwner") {

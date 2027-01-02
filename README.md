@@ -12,7 +12,7 @@ Qillqay is a lightweight Markdown editor for Windows 10 and 11 x64. Write notes,
 
 ## What's new in 0.28.17
 
-In **Visual** or **Raw**, press **Ctrl+K** to insert `[]()` and type the label. If you already selected text, the cursor goes straight to the empty parentheses. Try `[Route](Route.md)` or `[Friday](#friday)`. Hold **Ctrl** and click to open the link. [Watch the links tutorial](https://youtu.be/0LQPR0E5qZA).
+In **Visual** or **Raw**, press **Ctrl+K** to insert `[]()` and type the label. If you already selected text, the cursor goes straight to the empty parentheses. Try `[Route](Route.md)` or `[Friday](#friday)`. For a website, paste the full address, including `https://`. Hold **Ctrl** and click to open the link in any of the three views. [Watch the links tutorial](https://youtu.be/0LQPR0E5qZA).
 
 Qillqay opens in **Tawantinsuyu Dark** on first launch, even when Windows uses light mode. Updates keep your saved theme. Press **Ctrl+Shift+T** to choose another.
 
@@ -27,7 +27,7 @@ Under **Spelling**, choose Unified Southern Quechua, Cusco-Collao or Chanka (exp
 ## Get started
 
 1. Save your work and close Qillqay. If you chose the ZIP, extract it. Run the installer with administrator permission.
-2. Press **Ctrl+N** to start writing or **Ctrl+O** to open a note. **F1** opens Help and **Ctrl+F1** shows the quick reference.
+2. Press **Ctrl+N** to create a note and **Ctrl+S** to save it, or **Ctrl+O** to open an existing note. **F1** opens Help and **Ctrl+F1** shows the quick reference.
 3. Choose **Visual**, **Raw** or **Read**. Use **Split** to view two parts of the same note or open another file alongside it.
 
 ### Write and review
@@ -35,10 +35,10 @@ Under **Spelling**, choose Unified Southern Quechua, Cusco-Collao or Chanka (exp
 - In Visual, press **Enter** for a new paragraph or **Shift+Enter** for a single line break. In Raw, **Enter** inserts a single line break.
 - **Ctrl+Shift+8** shows formatting marks. **Ctrl+Shift+N** previews spacing changes before you apply them.
 - Paste formatted web content as Markdown. Insert a numbered footnote with **Ctrl+Shift+F**.
-- Drag to select text within a table cell. Double-click a word to select it or right-click to edit the table.
+- Press **Ctrl+T** to create a table and **Ctrl+Enter** to apply it. In Visual, drag to select text within a cell, double-click to select a word or right-click to edit the table.
 - Embed images to keep them inside the `.md` file or save them in a folder you can copy alongside it. Support for embedded images varies across readers.
 - Choose a light or dark Tawantinsuyu theme, zoom from the status bar and press **F11** to hide the toolbars.
-- Export one standalone HTML file with your images and theme, or preview a PDF before printing with **Microsoft Print to PDF**.
+- Export a standalone HTML file with your images and theme, or press **Ctrl+P** to preview and export a PDF with **Microsoft Print to PDF**.
 
 ## Script mode
 
@@ -57,7 +57,7 @@ The two alternatives are already in the file. Click “Is the train here?” and
 
 ## Updates
 
-Open **Help → Check for updates on GitHub**. Manage optional daily checks in **Preferences**. Qillqay verifies the installer’s size, SHA-256 and version. Approve the Windows prompt to restart with your tabs, split panes and unsaved drafts.
+Open **Help → Check for updates on GitHub**. Daily checks are on by default. You can turn them off in **Preferences**. Qillqay verifies the installer’s size, SHA-256 and version. Approve the Windows prompt to restart with your tabs, split panes and unsaved drafts.
 
 On **0.27.9 or earlier**, save your work, close the editor and run the installer manually once.
 

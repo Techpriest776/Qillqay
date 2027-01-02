@@ -31,6 +31,13 @@ function directDownload(search) {
     return new URLSearchParams(search).get("download") === "1";
 }
 
+function pageLanguage(requested, browserLanguage) {
+    if (["es", "en", "qu"].includes(requested)) return requested;
+    const primary = browserLanguage.split("-")[0].toLowerCase();
+    if (primary === "qu" || primary === "quz") return "qu";
+    return primary === "es" ? "es" : "en";
+}
+
 async function latest() {
     const cancel = new AbortController();
     const timeout = setTimeout(() => cancel.abort(), 10000);
@@ -73,6 +80,7 @@ function linkDemo(demo) {
     const back = demo.querySelector("#back-to-plan");
     const file = demo.querySelector("#link-file");
     const plan = demo.querySelector("#plan");
+    const defaultName = file.textContent;
     let origin = null;
 
     function show(link) {
@@ -81,7 +89,8 @@ function linkDemo(demo) {
         for (const item of plan.parentElement.children) item.inert = item !== page;
         back.hidden = !link;
         const path = page.querySelector("code")?.textContent || "";
-        file.textContent = path.split("#")[0].split("/").pop() || "Plan.md";
+        const planName = file.dataset[document.documentElement.lang] ?? defaultName;
+        file.textContent = path.split("#")[0].split("/").pop() || planName;
     }
 
     for (const link of plan.querySelectorAll("button")) {
@@ -107,17 +116,56 @@ function init() {
     const themes = document.querySelectorAll("[data-theme]");
     const views = document.querySelectorAll("[data-view]");
     const text = [...document.querySelectorAll("[data-en]")].map(el => [el, el.textContent]);
-    const title = document.title;
-    const playlists = {
-        es: byId("tutorials").href,
-        en: "https://www.youtube.com/playlist?list=PLGM4uYAyryCE"
+    const description = document.querySelector('meta[name="description"]');
+    const tutorials = byId("tutorials");
+    const copy = {
+        es: {
+            title: document.title,
+            description: description.content,
+            guide: "LEEME.txt",
+            playlist: tutorials.href,
+            cover: "views/cover-es.webp", coverAlt: "Tutoriales de Qillqay",
+            dark: "Tawantinsuyu Oscuro", light: "Tawantinsuyu Claro",
+            journal: "Cuaderno de viaje por Lima en ",
+            split: "El cuaderno de viaje en dos paneles",
+            visual: "Tabla de paradas y lista de tareas del cuaderno de viaje",
+            exported: "Lima frente al mar, tabla y lista de tareas en el HTML exportado",
+            fallback: "No se pudo consultar GitHub. Puedes descargar la versión indicada.",
+            download: "Si la descarga no empieza, pulsa el botón de descarga."
+        },
+        en: {
+            title: "Qillqay · Markdown editor for Windows",
+            description: "Open-source Markdown editor for Windows. Write offline in local .md files, compare drafts in two panes and export to HTML or PDF.",
+            guide: "MANUAL.md",
+            playlist: "https://www.youtube.com/playlist?list=PLGM4uYAyryCE",
+            cover: "views/cover.webp", coverAlt: "Qillqay tutorials",
+            dark: "Tawantinsuyu Dark", light: "Tawantinsuyu Light",
+            journal: "Lima travel journal in ",
+            split: "The travel journal in two panes",
+            visual: "Route table and checklist in the travel journal",
+            exported: "Lima by the Sea, with a table and checklist in the exported HTML",
+            fallback: "Couldn’t check GitHub. You can still download the version shown.",
+            download: "If the download doesn’t start, use the download button."
+        },
+        qu: {
+            title: "Qillqay · Windowspaq Markdown qillqana",
+            description: "Qillqakunata, guionkunatapas Markdownpi ruray. Internet mana kaptinpas llamk’ay. Iskay qillqata tupachiy. HTMLman utaq PDFman lluqsichiy.",
+            guide: "README.qu.md",
+            cover: "andes.webp", coverAlt: "Inti haykuy pachapi Andeskuna",
+            dark: "Tawantinsuyu Tuta", light: "Tawantinsuyu K’anchay",
+            journal: "Limaman puriymanta qillqa · ",
+            split: "Limaman puriymanta qillqa iskay t’aqapi",
+            visual: "Purinapaq llikachasqa, ruranakunapa sinrin",
+            exported: "Lima, mama qucha patapi. HTMLpi llikachasqa, ruranakunapa sinrinpas.",
+            fallback: "Manam GitHubpi tapuyta atikunchu. Kaypi rikuchisqa Qillqayta uraykachiyta atinki.",
+            download: "Mana uraykamun chayqa, uraykachinapaq ñit’inata ñit’iy."
+        }
     };
     const updateScript = scriptDemo(byId("script-mode"));
     const updateLinks = linkDemo(byId("link-demo"));
     const jump = directDownload(location.search);
-    let lang = params.get("lang");
-    if (lang !== "es" && lang !== "en") lang = /^(es|qu)\b/i.test(navigator.language) ? "es" : "en";
-    let es, message = "", activeView = params.get("view") === "links" ? document.querySelector('[data-view="links"]') : views[0];
+    let lang = pageLanguage(params.get("lang"), navigator.language);
+    let message = "", activeView = params.get("view") === "links" ? document.querySelector('[data-view="links"]') : views[0];
 
     function toggleMenu(open) {
         nav.classList.toggle("open", open);
@@ -133,14 +181,14 @@ function init() {
     function showTheme(button) {
         const theme = button.dataset.theme;
         for (const option of themes) {
-            if (option.dataset.theme === "visual") option.ariaLabel = es ? "Tawantinsuyu Oscuro" : "Tawantinsuyu Dark";
-            if (option.dataset.theme === "qillqay-claro") option.ariaLabel = es ? "Tawantinsuyu Claro" : "Tawantinsuyu Light";
+            if (option.dataset.theme === "visual") option.ariaLabel = copy[lang].dark;
+            if (option.dataset.theme === "qillqay-claro") option.ariaLabel = copy[lang].light;
             option.title = option.ariaLabel;
             option.setAttribute("aria-pressed", String(button === option));
         }
         byId("selected").textContent = button.ariaLabel;
         const path = (theme === "visual" ? "" : "views/") + theme + "-" + lang + ".png";
-        updateImage("screen", path, (es ? "Cuaderno de viaje por Lima en " : "Lima travel journal in ") + button.ariaLabel);
+        updateImage("screen", path, copy[lang].journal + button.ariaLabel);
     }
 
     function showView(button, expand = true) {
@@ -158,41 +206,31 @@ function init() {
 
         const mode = links ? "split" : button.dataset.view;
         const path = (mode === "visual" ? "" : "views/") + mode + "-" + lang + ".png";
-        const descriptions = es ? {
-            split: "El cuaderno de viaje en dos paneles",
-            visual: "Tabla de paradas y lista de tareas del cuaderno de viaje"
-        } : {
-            split: "The travel journal in two panes",
-            visual: "Route table and checklist in the travel journal"
-        };
-        updateImage("example", path, descriptions[mode]);
+        updateImage("example", path, copy[lang][mode]);
     }
 
     function updateStatus() {
-        const messages = {
-            fallback: es ? "No se pudo consultar GitHub. Puedes descargar la versión indicada." :
-                "Couldn’t check GitHub. You can still download the version shown.",
-            download: es ? "Si la descarga no empieza, pulsa el botón de descarga." :
-                "If the download doesn’t start, use the download button."
-        };
-        byId("status").textContent = messages[message] || "";
+        byId("status").textContent = copy[lang][message] || "";
     }
 
     function localize() {
-        es = lang === "es";
+        const current = copy[lang];
         document.documentElement.lang = picker.value = lang;
-        document.title = es ? title : "Qillqay · Markdown editor for Windows";
-        for (const [el, original] of text) el.textContent = es ? original : el.dataset.en;
+        document.title = current.title;
+        description.content = current.description;
+        document.querySelector('meta[property="og:title"]').content = current.title;
+        document.querySelector('meta[property="og:description"]').content = current.description;
+        document.querySelector('meta[property="og:image"]').content = new URL("visual-" + lang + ".png", document.baseURI).href;
+        for (const [el, original] of text) el.textContent = el.dataset[lang] ?? original;
         for (const a of document.querySelectorAll(".guide")) {
-            a.href = "https://github.com/Techpriest776/Qillqay/blob/main/" + (es ? "LEEME.txt" : "MANUAL.md");
+            a.href = "https://github.com/Techpriest776/Qillqay/blob/main/" + current.guide;
         }
-        byId("tutorials").href = playlists[lang];
-        updateImage("tutorial-cover", es ? "views/cover-es.webp" : "views/cover.webp",
-            es ? "Tutoriales de Qillqay" : "Qillqay tutorials");
+        tutorials.hidden = !current.playlist;
+        if (current.playlist) tutorials.href = current.playlist;
+        else tutorials.removeAttribute("href");
+        updateImage("tutorial-cover", current.cover, current.coverAlt);
         updateScript();
-        updateImage("export-preview", "views/export-" + lang + ".png", es ?
-            "Lima frente al mar, tabla y lista de tareas en el HTML exportado" :
-            "Lima by the Sea, with a table and checklist in the exported HTML");
+        updateImage("export-preview", "views/export-" + lang + ".png", current.exported);
         showTheme(document.querySelector("[data-theme][aria-pressed=true]"));
         showView(activeView, activeView.getAttribute("aria-expanded") === "true");
         updateStatus();
@@ -258,4 +296,5 @@ if (typeof document !== "undefined") init();
 if (typeof module !== "undefined") {
     module.exports = newest;
     module.exports.directDownload = directDownload;
+    module.exports.pageLanguage = pageLanguage;
 }
